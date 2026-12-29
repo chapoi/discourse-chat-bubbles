@@ -36,10 +36,16 @@
   }
 }
 
-.chat-messages-scroller {
+.c-routes:has(.chat-messages-scroller) {
+  --d-chat-input-bg-color: var(--secondary);
   background-color: var(--bubble-bg);
   background-image: check-empty($background-pattern, $enable_pattern);
   background-blend-mode: var(--bubble-bg-mode);
+
+  .c-navbar-container {
+    background: transparent;
+    border-bottom-color: transparent;
+  }
 }
 
 .chat-messages-container {
