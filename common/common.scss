@@ -1,0 +1,382 @@
+@use "lib/viewport";
+
+@function check-empty($variable, $enable_pattern) {
+  @if $enable_pattern == "true" {
+    @if $variable != "" {
+      @return url($variable);
+    } @else {
+      @return url($chat-background);
+    }
+  } @else {
+    @return none;
+  }
+}
+
+@include viewport.until(sm) {
+  .chat-message-separator {
+    &__line {
+      display: none;
+    }
+
+    &-date .chat-message-separator__text {
+      border-radius: 10px;
+      background-color: var(--primary-very-low);
+      font-weight: 600;
+      box-shadow: 0 1px 0 var(--primary-low-mid);
+
+      span {
+        color: var(--primary-high);
+      }
+    }
+
+    &-date
+      .chat-message-separator__text-container.is-pinned
+      .chat-message-separator__text {
+      background: rgb(var(--primary-very-low-rgb), 0.95);
+      border: 0;
+      padding-inline: var(--space-3);
+      border-radius: 10px;
+    }
+  }
+
+  .c-routes:has(.chat-messages-scroller) {
+    --d-chat-input-bg-color: var(--secondary);
+    background-color: var(--bubble-bg);
+    background-image: check-empty($background-pattern, $enable_pattern);
+    background-blend-mode: var(--bubble-bg-mode);
+
+    .c-navbar-container {
+      background: transparent;
+      border-bottom-color: transparent;
+    }
+  }
+
+  .chat-messages-container {
+    padding: 0;
+
+    .chat-message-container.-bookmarked:not(.-highlighted) {
+      background: transparent;
+    }
+
+    .chat-message-container.-bookmarked .chat-message-content {
+      background: var(--highlight-bg);
+    }
+  }
+
+  .chat-message {
+    margin-block: var(--space-2);
+    padding: var(--space-1) !important;
+    background: transparent;
+
+    .is-by-current-user & {
+      justify-content: flex-end;
+    }
+
+    .is-by-current-user.has-reply &,
+    .is-by-current-user.has-thread-indicator & {
+      grid-template-columns: 0 1fr;
+    }
+
+    .is-by-current-user & .chat-reply {
+      justify-content: flex-end;
+    }
+
+    &-container {
+      background: rgb(0, 0, 0, 0);
+
+      &:hover {
+        .discourse-no-touch & {
+          background: rgb(0, 0, 0, 0);
+        }
+      }
+    }
+
+    .chat-message-content {
+      flex-wrap: wrap;
+      flex-direction: row;
+      flex-grow: unset;
+      justify-self: start;
+      max-width: 76%;
+      padding: var(--space-1) var(--space-3);
+      border-radius: 10px;
+      box-shadow: 0 1px 0 var(--primary-low-mid);
+
+      :not(.is-by-current-user) & {
+        background: var(--bubble-bg-2);
+      }
+
+      .is-by-current-user & {
+        background: var(--bubble-bg-1);
+        justify-self: end;
+      }
+    }
+
+    .chat-message-left-gutter {
+      .is-by-current-user & {
+        display: none;
+      }
+    }
+
+    .chat-message-reaction-list {
+      order: 2;
+      width: 100%;
+      margin-bottom: calc(var(--space-4) * -1);
+
+      .is-by-current-user & {
+        justify-content: flex-end;
+      }
+    }
+
+    .chat-message-content:has(.chat-message-reaction-list)
+      + .chat-message-thread-indicator {
+      margin-top: var(--space-4);
+    }
+
+    .chat-message-reaction,
+    .chat-message-reaction.reacted {
+      border-color: var(--primary-low);
+      background: var(--secondary);
+      border-radius: 20px;
+
+      .count {
+        color: var(--primary-medium);
+      }
+    }
+
+    .chat-message-text {
+      width: unset;
+    }
+
+    .chat-message-avatar,
+    .chat-message-info__username {
+      .is-by-current-user & {
+        display: none;
+      }
+    }
+
+    .chat-time {
+      color: var(--primary-medium);
+    }
+
+    .onebox {
+      container-type: normal !important; // as long as the component is only on mobile, this is fine
+
+      .aspect-image {
+        max-width: unset;
+      }
+    }
+  }
+
+  .chat-message-info {
+    &__date {
+      order: 1;
+      align-self: flex-start;
+      margin-left: auto !important;
+
+      .-bookmarked & {
+        margin-left: var(--space-2) !important;
+      }
+    }
+
+    &__bookmark {
+      align-self: flex-start;
+      margin-left: var(--space-1);
+
+      .-bookmarked & {
+        margin-left: auto;
+      }
+    }
+
+    :not(.is-by-current-user) &:not(.-author-only) {
+      margin-bottom: var(--space-2);
+      margin-left: auto;
+      width: 100%;
+    }
+
+    .is-by-current-user &:not(.-author-only) {
+      width: unset;
+      margin-bottom: 0;
+      margin-left: auto;
+      padding-left: var(--space-2);
+      order: 1;
+      align-self: flex-end;
+    }
+  }
+
+  .chat-message-search-entry {
+    background: var(--bubble-bg);
+  }
+
+  .c-routes .chat-composer__wrapper.--buttons-beside-input {
+    --composer-button-size: 2.5rem;
+
+    .chat-composer.is-disabled {
+      --d-chat-input-bg-color: var(--d-input-bg-color--disabled);
+    }
+
+    .chat-composer__outer-container {
+      gap: var(--space-2);
+      padding-inline: var(--space-2);
+    }
+
+    .chat-composer__inner-container {
+      min-height: 50px;
+      border-radius: 25px;
+    }
+
+    .chat-composer__input-container {
+      padding-inline: var(--space-4);
+      background: none;
+    }
+
+    .chat-composer-dropdown__trigger-btn {
+      flex-shrink: 0;
+      width: var(--composer-button-size);
+      height: 50px;
+      margin: 0;
+      padding: 0;
+
+      .d-icon {
+        box-sizing: border-box;
+        width: var(--composer-button-size);
+        height: var(--composer-button-size);
+        padding: var(--space-3);
+        border: 1px solid var(--d-chat-input-border-color);
+        background: var(--d-chat-input-bg-color);
+      }
+    }
+
+    .chat-composer-button__wrapper {
+      margin-bottom: 0;
+    }
+
+    .chat-composer-button.-send {
+      width: var(--composer-button-size);
+      height: 50px;
+      margin: 0;
+      padding: 5px 0;
+      background-clip: content-box;
+    }
+
+    .is-send-disabled .chat-composer-button.-send {
+      background-color: var(--d-chat-input-bg-color);
+    }
+  }
+
+  .chat-skeleton {
+    display: none;
+  }
+
+  .channels-list-container,
+  .c-user-threads {
+    --channel-list-avatar-size: 3.25rem;
+  }
+
+  .channels-list-container {
+    .chat-channel-row {
+      height: 4.75rem;
+      border-bottom: 0;
+
+      &:last-of-type .chat-channel-row__info {
+        border-bottom: 0;
+      }
+    }
+
+    .chat-channel-row__content {
+      padding-block: 0;
+      padding-inline: var(--space-4) 0;
+    }
+
+    .chat-channel-row__info {
+      display: grid;
+      grid-template-areas:
+        "name metadata"
+        "msg unread";
+      grid-template-columns: 1fr auto;
+      align-content: center;
+      align-items: center;
+      gap: var(--space-1) var(--space-2);
+      height: 100%;
+      box-sizing: border-box;
+      padding-right: var(--space-4);
+      border-bottom: 1px solid var(--content-border-color);
+    }
+
+    .is-category .chat-channel-row__info {
+      grid-template-areas:
+        "name metadata"
+        "name unread";
+    }
+
+    // lets the unread badge sit below the time instead of next to the name
+    .chat-channel-row__name-container,
+    .chat-channel-row__info .chat-channel-name {
+      display: contents;
+    }
+
+    .chat-channel-name__label {
+      grid-area: name;
+      font-size: var(--font-up-1-rem);
+      font-weight: 600;
+    }
+
+    .chat-channel__metadata-date {
+      font-size: var(--font-down-1);
+      color: var(--primary-medium);
+    }
+
+    .has-unread .chat-channel__metadata-date {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .chat-channel__last-message {
+      color: var(--primary-medium);
+    }
+
+    .chat-channel-unread-indicator {
+      grid-area: unread;
+      justify-self: end;
+      background: var(--success);
+    }
+
+    .chat-channel-icon.--icon,
+    .chat-channel-icon.--emoji {
+      width: var(--channel-list-avatar-size);
+      height: var(--channel-list-avatar-size);
+      border-radius: 50%;
+      background: var(--primary-low);
+    }
+
+    .chat-channel-icon.--icon
+      .d-icon:not(.chat-channel-icon__restricted-category-icon),
+    .chat-channel-icon.--emoji .emoji {
+      width: calc(var(--channel-list-avatar-size) * 0.5);
+      height: calc(var(--channel-list-avatar-size) * 0.5);
+    }
+
+    .chat-channel-icon__restricted-category-icon {
+      width: calc(var(--channel-list-avatar-size) * 0.3);
+      height: calc(var(--channel-list-avatar-size) * 0.3);
+      right: -0.1rem;
+    }
+  }
+
+  .c-user-thread {
+    gap: var(--space-3);
+    padding: 0 0 0 var(--space-4);
+    border-bottom: 0;
+
+    .c-user-thread__link {
+      padding-block: var(--space-3);
+      padding-right: var(--space-4);
+      border-bottom: 1px solid var(--content-border-color);
+      min-width: 0;
+    }
+
+    .c-user-thread__excerpt,
+    .chat-message-thread-indicator__last-reply-timestamp {
+      color: var(--primary-medium);
+    }
+  }
+}
