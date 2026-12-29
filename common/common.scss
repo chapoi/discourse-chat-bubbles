@@ -52,7 +52,7 @@
   }
 
   .chat-messages-container {
-    padding: 0;
+    padding: 0 0 var(--space-2);
 
     .chat-message-container.-bookmarked:not(.-highlighted) {
       background: transparent;
@@ -64,12 +64,13 @@
   }
 
   .chat-message {
-    margin-block: var(--space-2);
-    padding: var(--space-1) !important;
+    margin-block: var(--space-2) 0;
+    padding: var(--space-1) 0.67em !important;
     background: transparent;
 
     .is-by-current-user & {
       justify-content: flex-end;
+      padding-right: var(--space-3) !important;
     }
 
     .is-by-current-user.has-reply &,
@@ -106,8 +107,72 @@
       }
 
       .is-by-current-user & {
+        display: flow-root;
         background: var(--bubble-bg-1);
         justify-self: end;
+      }
+    }
+
+    .-user-info-hidden & {
+      margin-top: 0;
+    }
+
+    // reactions hang below the bubble
+    .chat-message-container:has(.chat-message-reaction-list)
+      + .-user-info-hidden
+      & {
+      margin-top: var(--space-3);
+    }
+
+    .chat-message-content {
+      position: relative;
+
+      &::before,
+      &::after {
+        position: absolute;
+        width: 14px;
+        height: 16px;
+        clip-path: path(
+          "M14 4C10 4 6 3 1.6 0.6Q-0.4 -0.3 0.6 1.6C3 5.5 6 9 8 16H14Z"
+        );
+      }
+
+      &::after {
+        background: inherit;
+      }
+    }
+
+    // other people's tail is on the first message in a row, next to the avatar
+    .chat-message-container:not(.is-by-current-user, .-user-info-hidden)
+      &
+      .chat-message-content {
+      border-top-left-radius: 0;
+
+      &::after {
+        content: "";
+        top: -4px;
+        left: -8px;
+      }
+    }
+
+    // your own is on the last one
+    .is-by-current-user:not(:has(+ .-user-info-hidden))
+      &
+      .chat-message-content {
+      border-bottom-right-radius: 0;
+
+      &::before,
+      &::after {
+        content: "";
+        right: -8px;
+        bottom: -4px;
+        rotate: 180deg;
+      }
+
+      // continues the bubble's shadow
+      &::before {
+        bottom: -5px;
+        background: var(--primary-low-mid);
       }
     }
 
@@ -145,6 +210,22 @@
 
     .chat-message-text {
       width: unset;
+    }
+
+    // lets your own text wrap around the time, and share its line when it fits
+    .is-by-current-user & {
+      .chat-message-text,
+      .chat-cooked {
+        display: contents;
+      }
+
+      .chat-cooked > p:first-child {
+        display: inline;
+      }
+
+      .chat-cooked > :first-child:not(p) {
+        clear: both;
+      }
     }
 
     .chat-message-avatar,
@@ -194,12 +275,21 @@
     }
 
     .is-by-current-user &:not(.-author-only) {
+      float: right;
       width: unset;
-      margin-bottom: 0;
-      margin-left: auto;
+      height: 1em; // shorter than a line, so only the first one makes room for it
+      margin-block: 0.15em 0;
       padding-left: var(--space-2);
-      order: 1;
-      align-self: flex-end;
+
+      &:has(
+        .chat-message-info__original-message,
+        .chat-message-info__broadcast
+      ) {
+        float: none;
+        height: auto;
+        margin-block: 0 var(--space-2);
+        padding-left: 0;
+      }
     }
   }
 
