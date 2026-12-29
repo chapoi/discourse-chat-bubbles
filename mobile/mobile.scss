@@ -204,6 +204,62 @@
   background: var(--bubble-bg);
 }
 
+.c-routes .chat-composer__wrapper.--buttons-beside-input {
+  --composer-button-size: 2.5rem;
+
+  .chat-composer.is-disabled {
+    --d-chat-input-bg-color: var(--d-input-bg-color--disabled);
+  }
+
+  .chat-composer__outer-container {
+    gap: var(--space-2);
+    padding-inline: var(--space-2);
+  }
+
+  .chat-composer__inner-container {
+    min-height: 50px;
+    border-radius: 25px;
+  }
+
+  .chat-composer__input-container {
+    padding-inline: var(--space-4);
+    background: none;
+  }
+
+  .chat-composer-dropdown__trigger-btn {
+    flex-shrink: 0;
+    width: var(--composer-button-size);
+    height: 50px;
+    margin: 0;
+    padding: 0;
+
+    .d-icon {
+      box-sizing: border-box;
+      width: var(--composer-button-size);
+      height: var(--composer-button-size);
+      padding: var(--space-3);
+      border: 1px solid var(--d-chat-input-border-color);
+      background: var(--d-chat-input-bg-color);
+    }
+  }
+
+  .chat-composer-button__wrapper {
+    margin-bottom: 0;
+  }
+
+  .chat-composer-button.-send {
+    width: var(--composer-button-size);
+    height: 50px;
+    margin: 0;
+    padding: 5px 0;
+    background-clip: content-box;
+  }
+
+  .is-send-disabled .chat-composer-button.-send {
+    background-color: var(--d-chat-input-bg-color);
+  }
+}
+
 .chat-skeleton {
   display: none;
 }
