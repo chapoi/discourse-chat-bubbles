@@ -1,6 +1,7 @@
 @function dark-light-fallback($light-color, $dark-color, $fallback-color) {
-  @if ($light-color != "") and ($dark-color != "") {
+  @if $light-color != "" and $dark-color != "" {
     $chosen-color: dark-light-choose($light-color, $dark-color);
+
     @return $chosen-color;
   } @else {
     @return $fallback-color;
@@ -8,7 +9,7 @@
 }
 
 @function background-blend() {
-  @if (is-dark-color-scheme()) {
+  @if is-dark-color-scheme() {
     @return "overlay";
   } @else {
     @return "normal";
@@ -20,19 +21,16 @@ $bubble-background-1: dark-light-fallback(
   $dark-bubble-color-1,
   var(--tertiary-low)
 );
-
 $bubble-background-2: dark-light-fallback(
   $light-bubble-color-2,
   $dark-bubble-color-2,
   var(--secondary)
 );
-
 $bubble-background: dark-light-fallback(
   $light_background_color,
   $dark_background_color,
   var(--secondary-very-high)
 );
-
 $background-mode: background-blend();
 
 :root {
